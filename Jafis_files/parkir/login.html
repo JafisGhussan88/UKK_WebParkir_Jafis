@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistem Parkir</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .login-header h2 {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .login-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .login-body {
+            padding: 30px;
+        }
+        
+        .level-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .level-btn {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .level-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .level-btn.active {
+            border-color: #4361ee;
+            background: #4361ee;
+            color: white;
+        }
+        
+        .level-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .level-btn span {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .password-section {
+            display: none;
+        }
+        
+        .password-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(135deg, #3a56d4 0%, #2c0a78 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-login:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .login-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+        
+        .login-info h6 {
+            color: #4361ee;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .login-info ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .login-info li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @media (max-width: 576px) {
+            .login-container {
+                padding: 15px;
+            }
+            
+            .level-buttons {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .login-header {
+                padding: 20px;
+            }
+            
+            .login-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h2><i class="fas fa-parking"></i> Sistem Parkir</h2>
+                <p>Pilih level akses untuk login</p>
+            </div>
+            
+            <div class="login-body">
+                <!-- Pilih Level -->
+                <div class="level-buttons">
+                    <div class="level-btn" data-level="admin">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Admin</span>
+                    </div>
+                    <div class="level-btn" data-level="petugas">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Petugas</span>
+                    </div>
+                    <div class="level-btn" data-level="owner">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Owner</span>
+                    </div>
+                </div>
+                
+                <!-- Form Password -->
+                <div class="password-section" id="passwordSection">
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock"></i> Password untuk <span id="selectedLevel">Admin</span>
+                        </label>
+                        <input type="password" class="form-control" id="password" 
+                               placeholder="Masukkan password" autocomplete="off">
+                    </div>
+                    
+                    <button type="button" class="btn-login" id="btnLogin" disabled>
+                        <i class="fas fa-sign-in-alt"></i> Login sebagai <span id="loginAs">Admin</span>
+                    </button>
+                    
+                    <div class="error-message" id="errorMessage">
+                        Password salah! Coba lagi.
+                    </div>
+                </div>
+                
+                <!-- Informasi Login -->
+                <!-- <div class="login-info">
+                    <h6><i class="fas fa-info-circle"></i> Informasi Login:</h6>
+                    <ul>
+                        <li><strong>Admin:</strong> Akses penuh ke semua fitur</li>
+                        <li><strong>Petugas:</strong> Hanya untuk transaksi dan cetak struk</li>
+                        <li><strong>Owner:</strong> Hanya untuk melihat laporan</li>
+                        <li>Password sama untuk semua level: <code>admin123</code></li>
+                    </ul>
+                </div> -->
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data password untuk setiap level
+        const passwords = {
+            'admin': 'admin123',
+            'petugas': 'petugas123',
+            'owner': 'owner123'
+        };
+        
+        // Redirect URL untuk setiap level
+        const redirectUrls = {
+            'admin': 'http://localhost/Jafis_files/parkir/admin.php',
+            'petugas': 'http://localhost/Jafis_files/parkir/petugas.php',
+            'owner': 'http://localhost/Jafis_files/parkir/owner.php'
+        };
+        
+        // Variabel global
+        let selectedLevel = 'admin';
+        
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Default select admin
+            selectLevel('admin');
+            
+            // Setup level buttons
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const level = this.getAttribute('data-level');
+                    selectLevel(level);
+                });
+            });
+            
+            // Setup password input
+            const passwordInput = document.getElementById('password');
+            const loginButton = document.getElementById('btnLogin');
+            
+            passwordInput.addEventListener('input', function() {
+                loginButton.disabled = !this.value.trim();
+            });
+            
+            // Setup enter key
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !loginButton.disabled) {
+                    attemptLogin();
+                }
+            });
+            
+            // Setup login button
+            loginButton.addEventListener('click', attemptLogin);
+        });
+        
+        // Fungsi untuk memilih level
+        function selectLevel(level) {
+            // Update selected level
+            selectedLevel = level;
+            
+            // Update UI
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-level') === level) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update text
+            document.getElementById('selectedLevel').textContent = 
+                level.charAt(0).toUpperCase() + level.slice(1);
+            document.getElementById('loginAs').textContent = 
+                level.charAt(0).toUpperCase() + level.slice(1);
+            
+            // Show password section
+            document.getElementById('passwordSection').classList.add('active');
+            
+            // Reset form
+            document.getElementById('password').value = '';
+            document.getElementById('btnLogin').disabled = true;
+            document.getElementById('errorMessage').classList.remove('show');
+            
+            // Focus to password input
+            setTimeout(() => {
+                document.getElementById('password').focus();
+            }, 300);
+        }
+        
+        // Fungsi untuk mencoba login
+        function attemptLogin() {
+            const passwordInput = document.getElementById('password');
+            const enteredPassword = passwordInput.value.trim();
+            const expectedPassword = passwords[selectedLevel];
+            
+            // Simple password check
+            if (enteredPassword === expectedPassword) {
+                // Login berhasil
+                loginSuccess();
+            } else {
+                // Login gagal
+                loginFailed();
+            }
+        }
+        
+        // Fungsi ketika login berhasil
+        function loginSuccess() {
+            // Tampilkan animasi sukses
+            const loginButton = document.getElementById('btnLogin');
+            const originalText = loginButton.innerHTML;
+            
+            loginButton.innerHTML = '<i class="fas fa-check-circle"></i> Login berhasil!';
+            loginButton.style.background = 'linear-gradient(135deg, #28a745 0%, #1e7e34 100%)';
+            
+            // Redirect setelah 1 detik
+            setTimeout(() => {
+                window.location.href = redirectUrls[selectedLevel];
+            }, 1000);
+        }
+        
+        // Fungsi ketika login gagal
+        function loginFailed() {
+            // Tampilkan error message
+            document.getElementById('errorMessage').classList.add('show');
+            
+            // Shake animation
+            const passwordInput = document.getElementById('password');
+            passwordInput.style.animation = 'none';
+            setTimeout(() => {
+                passwordInput.style.animation = 'shake 0.5s ease';
+            }, 10);
+            
+            // Clear password
+            passwordInput.value = '';
+            passwordInput.focus();
+            document.getElementById('btnLogin').disabled = true;
+            
+            // Add shake animation CSS
+            if (!document.querySelector('#shake-style')) {
+                const style = document.createElement('style');
+                style.id = 'shake-style';
+                style.textContent = `
+                    @keyframes shake {
+                        0%, 100% { transform: translateX(0); }
+                        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                        20%, 40%, 60%, 80% { transform: translateX(5px); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
